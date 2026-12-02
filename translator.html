@@ -12,7 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/style.css">
-  <link rel="stylesheet" href="assets/translator.css">
 </head>
 <body>
 
@@ -31,6 +30,7 @@
   </div>
 </header>
 
+<!-- المحتوى يُبنى ديناميكياً عبر app.js -->
 <main id="translatorProfile" aria-live="polite">
   <noscript>
     <div style="padding:80px 7%;text-align:center">
@@ -54,7 +54,7 @@
   <a href="account.html">◉<small>حسابي</small></a>
 </nav>
 
-<!-- Share modal -->
+<!-- Modal المشاركة (يُستخدم داخل app.js) -->
 <div class="share-modal" id="shareModal" hidden>
   <div class="share-backdrop" onclick="closeShare()"></div>
   <div class="share-card" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
@@ -62,9 +62,9 @@
     <h3 id="shareTitle">شارك الملف</h3>
     <p>اختر طريقة المشاركة</p>
     <div class="share-options">
-      <a href="#" data-share="copy" onclick="copyLink(event)">🔗 نسخ الرابط</a>
+      <a href="#" data-share="copy"     onclick="copyLink(event)">🔗 نسخ الرابط</a>
       <a href="#" data-share="whatsapp" onclick="shareTo('whatsapp',event)">💬 واتساب</a>
-      <a href="#" data-share="twitter" onclick="shareTo('twitter',event)">𝕏 تويتر</a>
+      <a href="#" data-share="twitter"  onclick="shareTo('twitter',event)">𝕏 تويتر</a>
       <a href="#" data-share="telegram" onclick="shareTo('telegram',event)">✈️ تيليجرام</a>
     </div>
   </div>
@@ -74,6 +74,5 @@
 
 <script src="assets/data.js"></script>
 <script src="assets/app.js"></script>
-<script src="assets/translator.js"></script>
 </body>
 </html>

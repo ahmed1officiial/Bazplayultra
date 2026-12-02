@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#090711">
+  <meta name="description" content="BAZ PLAY — منصة اكتشاف الأفلام والمسلسلات. حكايات تستحق أن تُكتشف.">
   <title>BAZ PLAY | عالمك السينمائي</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +24,7 @@
     <a href="catalog.html?type=series">المسلسلات</a>
   </nav>
   <div class="top-actions">
-    <button class="theme" onclick="toggleTheme()" aria-label="تغيير المظهر">☼</button>
+    <button class="theme" onclick="toggleTheme()" aria-label="تغيير المظهر" title="تغيير المظهر">☼</button>
     <a class="login" href="account.html">دخول</a>
     <a class="primary" href="account.html">حساب جديد</a>
   </div>
@@ -31,6 +32,7 @@
 
 <main>
 
+  <!-- ===== Hero / 3D Carousel ===== -->
   <section class="hero carousel-hero" aria-label="الأعمال المميزة">
     <div class="carousel-heading">
       <small class="eyebrow">✦ اختيارات باز بلاي / FEATURED</small>
@@ -49,22 +51,28 @@
     </div>
   </section>
 
+  <!-- ===== Perks ===== -->
   <div class="perks">
     <div>✦ <b>اكتشف عالمك</b><small>قصص تناسب ذوقك</small></div>
     <div>◈ <b>تصفح بسهولة</b><small>كل ما تحب في مكان واحد</small></div>
     <div>▶ <b>تجربة متجددة</b><small>اكتشافات جديدة باستمرار</small></div>
   </div>
 
+  <!-- ===== Discovery / Search ===== -->
   <section class="discovery-bar" aria-label="البحث السريع">
-    <div><span>اكتشف ما يناسبك</span><strong>كل حكاياتك في مكان واحد</strong></div>
+    <div>
+      <span>اكتشف ما يناسبك</span>
+      <strong>كل حكاياتك في مكان واحد</strong>
+    </div>
     <form action="catalog.html" method="get">
       <span>⌕</span>
-      <input name="q" type="search" placeholder="ابحث عن فيلم أو مسلسل..." aria-label="ابحث">
+      <input name="q" type="search" placeholder="ابحث عن فيلم أو مسلسل..." aria-label="ابحث عن فيلم أو مسلسل">
       <button type="submit">بحث</button>
     </form>
     <a href="catalog.html">تصفّح المكتبة ↗</a>
   </section>
 
+  <!-- ===== Latest ===== -->
   <section class="section">
     <header>
       <div><small>لا تفوّت الجديد</small><h2>أحدث <em>الإضافات</em></h2></div>
@@ -73,6 +81,7 @@
     <div class="row" id="latestRow"></div>
   </section>
 
+  <!-- ===== Feature Banner ===== -->
   <section class="feature">
     <div>
       <small>اختيار هذا الأسبوع</small>
@@ -83,6 +92,7 @@
     <b>BAZ<br><small>ORIGINAL VIBES</small></b>
   </section>
 
+  <!-- ===== Movies ===== -->
   <section class="section" id="movies">
     <header>
       <div><small>اختر مزاجك</small><h2>أفلام <em>مختارة</em></h2></div>
@@ -91,8 +101,70 @@
     <div class="row" id="moviesRow"></div>
   </section>
 
+  <!-- ===== Genres ===== -->
   <section class="section">
-    <header><div><small>من كل عالم حكاية</small><h2>تصفّح حسب <em>التصنيف</em></h2></div></header>
+    <header>
+      <div><small>من كل عالم حكاية</small><h2>تصفّح حسب <em>التصنيف</em></h2></div>
+    </header>
     <div class="genres">
       <a href="catalog.html?genre=action">01 / ACTION<strong>أكشن<br>ومغامرة</strong>↗</a>
-      <a href="catalog.html?genre=drama">02 / DRAMA<strong>دراما<br>وتشويق</strong
+      <a href="catalog.html?genre=drama">02 / DRAMA<strong>دراما<br>وتشويق</strong>↗</a>
+      <a href="catalog.html?genre=comedy">03 / COMEDY<strong>كوميديا<br>خفيفة</strong>↗</a>
+      <a href="catalog.html?genre=scifi">04 / SCI-FI<strong>خيال<br>علمي</strong>↗</a>
+    </div>
+  </section>
+
+  <!-- ===== Series ===== -->
+  <section class="section">
+    <header>
+      <div><small>حكايات تستمر</small><h2>مسلسلات <em>تستحق المتابعة</em></h2></div>
+      <a href="catalog.html?type=series">كل المسلسلات ←</a>
+    </header>
+    <div class="row" id="seriesRow"></div>
+  </section>
+
+  <!-- ===== Trending ===== -->
+  <section class="section">
+    <header>
+      <div><small>حديث الجمهور</small><h2>الأكثر <em>رواجاً</em></h2></div>
+      <span class="live">● TRENDING NOW</span>
+    </header>
+    <div class="trends" id="trends"></div>
+  </section>
+
+  <!-- ===== Newsletter ===== -->
+  <section class="newsletter">
+    <div>
+      <small>ابقَ على اطلاع</small>
+      <h2>حكايتك القادمة<br><em>تبدأ من هنا.</em></h2>
+      <p>اشترك لتصلك آخر الإضافات والاختيارات المميزة.</p>
+    </div>
+    <form onsubmit="event.preventDefault();toast('شكراً لانضمامك إلى مجتمع باز بلاي!')">
+      <input type="email" placeholder="بريدك الإلكتروني" required aria-label="البريد الإلكتروني">
+      <button type="submit">انضم إلينا ←</button>
+      <small>لا رسائل مزعجة، فقط أخبار تستحق وقتك.</small>
+    </form>
+  </section>
+
+</main>
+
+<footer>
+  <a class="logo" href="index.html"><b>B<span>▶</span></b> BAZ<span>PLAY</span></a>
+  <p>مساحتك لاكتشاف الحكايات.</p>
+  <small>© 2026 BAZ PLAY · نموذج تصميم تجريبي بمحتوى توضيحي.</small>
+</footer>
+
+<nav class="mobile" aria-label="التنقل السفلي">
+  <a href="index.html">⌂<small>الرئيسية</small></a>
+  <a href="catalog.html">▣<small>استكشف</small></a>
+  <a href="catalog.html?type=movie">▤<small>الأفلام</small></a>
+  <a href="catalog.html?type=series">▤<small>المسلسلات</small></a>
+  <a href="account.html">◉<small>حسابي</small></a>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

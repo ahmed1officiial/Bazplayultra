@@ -7,6 +7,78 @@
 @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;600;700;800;900&family=Inter:wght@400;600;700;800&display=swap');
 
 /* ============================================================
+   23) IMDb INFO GRID (صفحة التفاصيل)
+   ============================================================ */
+.imdb-info {
+  margin: 35px 0;
+  padding: 25px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.imdb-info h2 {
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: var(--txt);
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px 20px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 15px;
+  background: rgba(255,255,255,.04);
+  border-radius: 10px;
+  border-right: 3px solid var(--purple);
+}
+
+.info-item span {
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.info-item b {
+  font-size: 13px;
+  color: var(--txt);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.info-item.full-width {
+  grid-column: 1 / -1;
+}
+
+/* الوضع الفاتح */
+body.light .imdb-info {
+  background: rgba(255,255,255,.6);
+  border-color: rgba(48,32,68,.1);
+}
+body.light .info-item {
+  background: #f4f0fa;
+}
+body.light .info-item b {
+  color: #1e1533;
+}
+
+/* للجوال */
+@media(max-width: 600px) {
+  .info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .info-item.full-width {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ============================================================
    1) ROOT & BASE
    ============================================================ */
 :root{

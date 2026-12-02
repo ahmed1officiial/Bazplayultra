@@ -16,6 +16,7 @@
   const translators = window.TRANSLATORS || [];
 
   function esc(str) {
+    if (str === undefined || str === null) return '';
     return String(str).replace(/[&<>"']/g, c => ({
       '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
     }[c]));
@@ -310,6 +311,9 @@
         </div>`;
     } else {
       document.title = work.title + ' | BAZ PLAY';
+      
+      const joinArr = (arr) => arr && arr.length ? arr.join('، ') : '—';
+
       detail.innerHTML = `
         <section class="detail-hero" style="background-image:url('${esc(work.bg || work.image)}')">
           <div class="detail-copy">
@@ -330,6 +334,24 @@
         <section class="detail-body">
           <h2>عن العمل</h2>
           <p>${esc(work.desc)}</p>
+          
+          <!-- 🟢 جدول معلومات IMDb الجديد -->
+          <section class="imdb-info">
+            <h2>معلومات تفصيلية</h2>
+            <div class="info-grid">
+              <div class="info-item"><span>تصنيف العمل</span><b>${joinArr(work.genres)}</b></div>
+              <div class="info-item"><span>الجودة</span><b>${esc(work.quality || '—')}</b></div>
+              <div class="info-item"><span>مستوى المشاهدة</span><b>${esc(work.rated || '—')}</b></div>
+              <div class="info-item"><span>سنة الإنتاج</span><b>${esc(work.year || '—')}</b></div>
+              <div class="info-item"><span>دول الإنتاج</span><b>${esc(work.country || '—')}</b></div>
+              <div class="info-item"><span>المدة</span><b>${work.runtime ? work.runtime + ' دقيقة' : esc(work.duration)}</b></div>
+              <div class="info-item"><span>رقم العمل (IMDb)</span><b><a href="https://www.imdb.com/title/${esc(work.imdbId)}/" target="_blank" style="color: var(--gold);">${esc(work.imdbId || '—')}</a></b></div>
+              <div class="info-item"><span>الإخراج</span><b>${esc(work.director || '—')}</b></div>
+              <div class="info-item full-width"><span>البطولة</span><b>${joinArr(work.cast)}</b></div>
+            </div>
+          </section>
+          <!-- 🟢 نهاية جدول المعلومات -->
+
           ${work.type === 'series' ? `
             <div class="episodes">
               <h2>المواسم والحلقات</h2>
